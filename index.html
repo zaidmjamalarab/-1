@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر بلياردو برو</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f4f4; color: #333; }
+        header { background: #1a1a1a; color: #fff; padding: 1rem; text-align: center; }
+        .hero { background: #333; color: #fff; padding: 3rem 1rem; text-align: center; }
+        .search-container { padding: 1rem; max-width: 600px; margin: 0 auto; }
+        .search-bar { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; }
+        .filter-sort { display: flex; justify-content: center; gap: 1rem; padding: 1rem; }
+        .btn { padding: 0.5rem 1rem; background: #333; color: #fff; border: none; border-radius: 3px; cursor: pointer; }
+        .btn:hover { background: #555; }
+        .catalog { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 2rem; max-width: 1200px; margin: 0 auto; }
+        .product-card { background: #fff; border: 1px solid #ddd; border-radius: 5px; padding: 1rem; width: calc(33.333% - 1rem); display: flex; flex-direction: column; }
+        .product-img { width: 100%; height: 150px; background: #ccc; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; }
+        .product-title { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .product-price { color: #e44d26; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header><h1>متجر البلياردو البرو</h1></header>
+
+    <div class="hero">
+        <h2>احترافك يبدأ من المعدات المناسبة</h2>
+        <p>مجموعة واسعة من العصي والإكسسوارات</p>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="ابحث عن عصاية أو إكسسوار..." class="search-bar">
+    </div>
+
+    <div class="filter-sort">
+        <button class="btn" onclick="filterCategory('all')">الكل</button>
+        <button class="btn" onclick="filterCategory('cues')">العصي</button>
+        <button class="btn" onclick="filterCategory('accessories')">الإكسسوارات</button>
+        <button class="btn" onclick="sortProducts('price')">ترتيب حسب السعر</button>
+    </div>
+
+    <div class="catalog" id="productCatalog">
+        <!-- عيّنات المنتجات -->
+        <div class="product-card" data-category="cues">
+            <div class="product-img">صورة العصاية</div>
+            <h3 class="product-title">عصاية بلياردو احترافية</h3>
+            <p class="product-price">150 د.أ</p>
+        </div>
+        <div class="product-card" data-category="accessories">
+            <div class="product-img">صورة الحقيبة</div>
+            <h3 class="product-title">حقيبة عصي جلدية</h3>
+            <p class="product-price">45 د.أ</p>
+        </div>
+    </div>
+
+    <script>
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
